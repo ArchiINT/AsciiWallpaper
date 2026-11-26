@@ -1,0 +1,28 @@
+[package]
+name = "asciiscape"
+version = "0.1.0"
+edition = "2021"
+description = "ASCII-обои: процедурные миры из символов, рендер на GPU"
+
+[dependencies]
+wgpu = "22.1"
+winit = "0.30"
+pollster = "0.3"
+bytemuck = { version = "1.16", features = ["derive"] }
+fontdue = "0.9"
+# режим обоев: wlr-layer-shell
+smithay-client-toolkit = { version = "0.19", default-features = false }
+wayland-client = "0.31"
+wayland-backend = { version = "0.3", features = ["client_system"] }
+raw-window-handle = "0.6"
+libc = "0.2"
+# файлы Aseprite (сжатие кадров)
+flate2 = "1"
+
+[profile.dev]
+opt-level = 2 # математика на каждую клетку — без оптимизаций слишком медленно
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
